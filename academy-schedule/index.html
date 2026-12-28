@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KYZN BSD — Academy Pass Schedule</title>
+<style>
+:root{--blue:#173c72;--blue2:#2c5f9e;--ink:#253247;--muted:#64748b;--line:#dbe3ec;--paper:#fff;--bg:#f2f5f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.toolbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.toolbar strong{font-size:14px;color:var(--blue)}.toolbar button{border:0;border-radius:8px;padding:9px 14px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.wrap{padding:18px;overflow:auto}.poster{width:1600px;min-height:1100px;margin:auto;background:var(--paper);padding:30px 34px 24px;box-shadow:0 8px 30px #1d35571c}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:5px solid var(--blue);padding-bottom:14px;margin-bottom:18px}
+.kicker{font-weight:700;color:var(--blue2);letter-spacing:3px;font-size:15px}.title{font-weight:900;font-size:43px;letter-spacing:1px;color:var(--blue);margin:5px 0}.period{text-align:right;font-weight:800;color:var(--blue);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.day{min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dayhead{background:var(--blue);color:#fff;text-align:center;padding:12px 4px;font-size:18px;font-weight:900;letter-spacing:.8px}
+.slot{min-height:75px;border-bottom:1px solid #e8edf3;padding:6px 7px;display:flex;flex-direction:column;gap:5px}
+.slot:last-child{border-bottom:0}
+.time{font-size:12px;color:var(--blue2);font-weight:900;letter-spacing:.3px}
+.class{font-size:13px;line-height:1.12;font-weight:700;padding:6px 7px;border-radius:7px;background:#eaf1fb;border-left:4px solid #6286b8;overflow-wrap:anywhere}
+.class.practice{background:#fff3df;border-left-color:#d89a36}.class.multi{background:#e8f4ee;border-left-color:#5d9b78}
+.footer{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding-top:16px}
+.any{font-size:15px;line-height:1.5;font-weight:800;color:var(--blue)}.any small{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:5px}
+.note{text-align:right;font-size:14px;font-weight:800;color:#7a4c13;background:#fff5e7;border:1px solid #f0d8b2;border-radius:9px;padding:12px 16px}
+.edit-hint{font-size:11px;color:#718096;margin-top:12px;text-align:right}
+@media print{body{background:#fff}.toolbar{display:none}.wrap{padding:0;overflow:visible}.poster{box-shadow:none;margin:0;width:100%;min-height:auto;padding:12mm}.dayhead{print-color-adjust:exact;-webkit-print-color-adjust:exact}.class,.note{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="toolbar"><strong>KYZN BSD · ACADEMY PASS SCHEDULE · EDITABLE SOURCE</strong><button onclick="window.print()">Print / Save PDF</button></div>
+<div class="wrap"><main class="poster" contenteditable="true">
+<header class="top"><div><div class="kicker">KYZN BSD</div><h1 class="title">ACADEMY PASS SCHEDULE</h1></div><div class="period">SPRING 2026 · BSD<br>1 JAN – 31 MAR</div></header>
+<section class="grid" id="schedule" aria-label="Weekly schedule"></section>
+<footer class="footer"><div class="any"><small>ANY TIME SCHEDULE</small>MUAYTHAI · MINISTAR DANCE · TEEN FORGE · CHESS · BUILD &amp; PLAY · NINJA · FIRST STEP</div><div class="note">Practice Classes: Not Included in membership<br>IDR 150.000 / session</div></footer>
+<div class="edit-hint">Editable HTML/CSS/SVG-free text layout · click text to edit in browser</div>
+</main></div>
+<script>
+const days=['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'];
+// Time/class positions transcribed from the supplied 3-page PDF; unclear stacked placements are marked for verification.
+const data={
+MONDAY:{
+'09.00':['First Step'],'10.00':['Phonics'],'14.00':['Dance','Padel'],'16.00':['Tennis','Gymnatics','FootBall','Yoga'],'17.00':['Basketball']
+},
+TUESDAY:{
+'08.00':['Swimming'],'09.00':['Gymnastics','Phonics'],'10.00':['Gymnastics','Art Hub'],'11.00':['First Step'],'14.00':['Dance','Tennis','Art Hub'],'15.00':['Swimming'],'16.00':['Swimming','Tennis','Basketball','Padel','Art Hub','Swimming'],'17.00':['Swimming','Football','Badminton','Ninja Warrior']
+},
+WEDNESDAY:{
+'08.00':['Swimming'],'09.00':['Phonics','Baby Dance'],'10.00':['Gymnastics','Art Hub','Phonics'],'11.00':['Ballet'],'13.00':['Ninja Tots'],'14.00':['Dance','Ballet','Football','Swimming'],'15.00':['Swimming','Build & Play'],'16.00':['Ninja Warrior','Swimming'],'17.00':['Build & Play','Swimming','Gymnastics']
+},
+THURSDAY:{
+'08.00':['Swimming'],'09.00':['Art Hub'],'10.00':['Gymnastics','Baby Dance','Yoga'],'11.00':['Phonics'],'13.00':['Ninja Tots'],'14.00':['Art Hub','Football'],'15.00':['Ninja Warrior','Swimming','Ninja TOTS','Swimming'],'16.00':['Tennis','Taekwondo','Badminton','Padel','Swimming'],'17.00':['Gymnastics','Swimming','Muay Thai'],'18.00':['Forge']
+},
+FRIDAY:{
+'09.00':['Phonics'],'10.00':['Art Hub','First Step'],'14.00':['Chess','Art Hub'],'15.00':['Chess','Badminton'],'16.00':['Yoga','Muay Thai'],'17.00':['Gymnastics','Swimming']
+},
+SATURDAY:{
+'09.00':['Baby Dance'],'10.00':['Gymnastics','Art Hub'],'11.00':['Yoga','Badminton','Taekwondo'],'13.00':['Chess'],'14.00':['Art Hub'],'15.00':['Muay Thai','Art Hub'],'16.00':['Swimming','Build & Play'],'17.00':['Swimming']
+},
+SUNDAY:{
+'10.00':['Gymnastics','Tennis'],'11.00':['Dance'],'14.00':['Ninja Warrior'],'15.00':['Ninja Warrior','Swimming'],'16.00':['Swimming'],'17.00':['Build & Play']
+}};
+const times=['08.00','09.00','10.00','11.00','12.00','13.00','14.00','15.00','16.00','17.00','18.00'];
+const root=document.getElementById('schedule');
+for(const day of days){
+ const col=document.createElement('div');col.className='day';
+ const head=document.createElement('div');head.className='dayhead';head.textContent=day;col.appendChild(head);
+ for(const time of times){
+  const slot=document.createElement('div');slot.className='slot';
+  const classes=(data[day]&&data[day][time])||[];
+  if(classes.length){const t=document.createElement('div');t.className='time';t.textContent=time;slot.appendChild(t);
+   classes.forEach(name=>{const c=document.createElement('div');c.className='class';c.textContent=name;slot.appendChild(c)});
+  }
+  col.appendChild(slot);
+ }
+ root.appendChild(col);
+}
+</script>
+</body></html>
