@@ -3,77 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KYZN BSD — Academy Pass Schedule</title>
+<title>KYZN — Academy Schedule BSD</title>
 <style>
-:root{--blue:#173c72;--blue2:#2c5f9e;--ink:#253247;--muted:#64748b;--line:#dbe3ec;--paper:#fff;--bg:#f2f5f9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-.toolbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.toolbar strong{font-size:14px;color:var(--blue)}.toolbar button{border:0;border-radius:8px;padding:9px 14px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
-.wrap{padding:18px;overflow:auto}.poster{width:1600px;min-height:1100px;margin:auto;background:var(--paper);padding:30px 34px 24px;box-shadow:0 8px 30px #1d35571c}
-.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:5px solid var(--blue);padding-bottom:14px;margin-bottom:18px}
-.kicker{font-weight:700;color:var(--blue2);letter-spacing:3px;font-size:15px}.title{font-weight:900;font-size:43px;letter-spacing:1px;color:var(--blue);margin:5px 0}.period{text-align:right;font-weight:800;color:var(--blue);font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.day{min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dayhead{background:var(--blue);color:#fff;text-align:center;padding:12px 4px;font-size:18px;font-weight:900;letter-spacing:.8px}
-.slot{min-height:75px;border-bottom:1px solid #e8edf3;padding:6px 7px;display:flex;flex-direction:column;gap:5px}
-.slot:last-child{border-bottom:0}
-.time{font-size:12px;color:var(--blue2);font-weight:900;letter-spacing:.3px}
-.class{font-size:13px;line-height:1.12;font-weight:700;padding:6px 7px;border-radius:7px;background:#eaf1fb;border-left:4px solid #6286b8;overflow-wrap:anywhere}
-.class.practice{background:#fff3df;border-left-color:#d89a36}.class.multi{background:#e8f4ee;border-left-color:#5d9b78}
-.footer{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding-top:16px}
-.any{font-size:15px;line-height:1.5;font-weight:800;color:var(--blue)}.any small{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:5px}
-.note{text-align:right;font-size:14px;font-weight:800;color:#7a4c13;background:#fff5e7;border:1px solid #f0d8b2;border-radius:9px;padding:12px 16px}
-.edit-hint{font-size:11px;color:#718096;margin-top:12px;text-align:right}
-@media print{body{background:#fff}.toolbar{display:none}.wrap{padding:0;overflow:visible}.poster{box-shadow:none;margin:0;width:100%;min-height:auto;padding:12mm}.dayhead{print-color-adjust:exact;-webkit-print-color-adjust:exact}.class,.note{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+:root{--red:#c90000;--blue:#4169e1;--ink:#222;--line:#d4d4d4;--cream:#efe2c1;--navy:#2029a9;--wine:#830014;--teal:#3d9c94;--plum:#8a4bb1}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f2f5;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.toolbar{position:sticky;top:0;z-index:3;background:white;border-bottom:1px solid #ddd;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.toolbar strong{font-size:13px;letter-spacing:.4px}.toolbar button{border:0;background:#222;color:white;border-radius:6px;padding:9px 14px;font-weight:700;cursor:pointer}
+.viewport{overflow:auto;padding:16px}
+.poster{width:1800px;min-height:1190px;margin:0 auto;background:#fff;padding:22px 28px 24px;box-shadow:0 8px 28px #00000014}
+.brand{text-align:center;font-size:29px;line-height:1;font-weight:500;letter-spacing:-1px;margin:0 0 8px}
+h1{text-align:center;color:var(--red);font-size:56px;line-height:.98;margin:0 0 28px;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-stretch:condensed;letter-spacing:-1.2px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid #ddd;border-top:1px solid #ddd;align-items:stretch}
+.day{min-width:0;border-right:1px solid #ddd}
+.dayhead{height:64px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800}
+.entries{padding:9px 7px 18px;min-height:970px;display:flex;flex-direction:column;align-items:stretch;gap:11px}
+.event{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:39px}
+.time{display:inline-block;background:var(--blue);color:#fff;font-size:13px;line-height:1;padding:4px 7px 3px;border-radius:2px;font-weight:900;letter-spacing:.1px}
+.pill{display:block;max-width:100%;width:max-content;min-width:78%;padding:8px 11px;border-radius:20px;color:#fff;text-align:center;font-size:17px;font-weight:900;line-height:1.02;letter-spacing:.1px;white-space:normal;overflow-wrap:anywhere}
+.pill.sport{background:var(--navy)}
+.pill.fitness{background:var(--red)}
+.pill.aqua{background:var(--teal)}
+.pill.mind{background:var(--cream);color:#3f3527}
+.pill.creative{background:var(--plum)}
+.pill.practice{background:linear-gradient(105deg,#a87532,#444);color:white}
+.pill.special{background:var(--wine)}
+.footer{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:16px 4px 0}
+.any{font-size:18px;font-weight:900;letter-spacing:.45px}.any small{display:block;color:#555;font-size:11px;letter-spacing:1.8px;margin-bottom:5px}
+.fee{text-align:right;font-size:14px;line-height:1.35}
+.fee strong{font-size:17px}
+.note{text-align:center;color:#777;font-size:10px;margin-top:9px}
+@media print{body{background:white}.toolbar{display:none}.viewport{padding:0;overflow:visible}.poster{box-shadow:none;width:100%;min-height:0;padding:10mm}.dayhead,.time,.pill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(max-width:900px){.poster{margin:0}.viewport{padding:8px}}
 </style>
 </head>
 <body>
-<div class="toolbar"><strong>KYZN BSD · ACADEMY PASS SCHEDULE · EDITABLE SOURCE</strong><button onclick="window.print()">Print / Save PDF</button></div>
-<div class="wrap"><main class="poster" contenteditable="true">
-<header class="top"><div><div class="kicker">KYZN BSD</div><h1 class="title">ACADEMY PASS SCHEDULE</h1></div><div class="period">SPRING 2026 · BSD<br>1 JAN – 31 MAR</div></header>
-<section class="grid" id="schedule" aria-label="Weekly schedule"></section>
-<footer class="footer"><div class="any"><small>ANY TIME SCHEDULE</small>MUAYTHAI · MINISTAR DANCE · TEEN FORGE · CHESS · BUILD &amp; PLAY · NINJA · FIRST STEP</div><div class="note">Practice Classes: Not Included in membership<br>IDR 150.000 / session</div></footer>
-<div class="edit-hint">Editable HTML/CSS/SVG-free text layout · click text to edit in browser</div>
-</main></div>
+<div class="toolbar"><strong>KYZN BSD · ACADEMY SCHEDULE · HTML EDITABLE SOURCE</strong><button onclick="window.print()">Print / Save PDF</button></div>
+<div class="viewport">
+<main class="poster">
+<div class="brand">kyzn</div>
+<h1>ACADEMY SCHEDULE - BSD</h1>
+<section class="week" id="week"></section>
+<footer class="footer">
+<div class="any"><small>ANY TIME SCHEDULE</small>MUAYTHAI · MINISTAR DANCE · TEEN FORGE · CHESS · BUILD &amp; PLAY · NINJA · FIRST STEP</div>
+<div class="fee">Practice Classes: Not Included in membership<br><strong>IDR 150.000/session</strong></div>
+</footer>
+<div class="note">Spring 2026 – BSD · 1 Jan – 31 Mar · Time labels follow the hourly markers shown in the original PDF.</div>
+</main>
+</div>
 <script>
+// Faithful text transcription of the three supplied schedule pages.
+// The PDF only prints hour markers on the left; it does not specify minute-level start times.
+const schedule = {
+ MONDAY:[
+ ['09.00','First Step','fitness'],['10.00','Phonics','creative'],
+ ['14.00','Dance','fitness'],['14.00','Tennis','sport'],['14.00','Padel','sport'],
+ ['15.00','Gymnastics','fitness'],['15.00','Basketball','sport'],['15.00','Yoga','mind'],
+ ['15.00','Tennis','sport'],['16.00','Gymnatics','fitness'],['16.00','FootBall','sport'],['16.00','Yoga','mind'],
+ ['17.00','Basketball','sport']
+ ],
+ TUESDAY:[
+ ['08.00','Swimming','aqua'],['09.00','Gymnastics','fitness'],['09.00','Phonics','creative'],
+ ['10.00','Gymnastics','fitness'],['10.00','Art Hub','creative'],['11.00','First Step','fitness'],['11.00','Baby Dance','fitness'],
+ ['13.00','Gymnastics','fitness'],['14.00','Dance','fitness'],['14.00','Football','sport'],['14.00','Ninja Warrior','special'],
+ ['15.00','Tennis 1','practice'],['15.00','Art Hub','creative'],['15.00','Swimming 1','practice'],['15.00','Basketball','sport'],
+ ['16.00','Swimming 1','practice'],['16.00','Tennis 2','practice'],['16.00','Basketball','sport'],['16.00','Padel','practice'],['16.00','Badminton','practice'],['16.00','Art Hub','creative'],['16.00','Swimming','special'],
+ ['17.00','Swimming 2','practice'],['17.00','Football','sport'],['17.00','Badminton','practice'],['17.00','Ninja Warrior','special']
+ ],
+ WEDNESDAY:[
+ ['08.00','Swimming','aqua'],['09.00','Phonics','creative'],['09.00','Baby Dance','fitness'],
+ ['10.00','Gymnastics','fitness'],['10.00','Art Hub','creative'],['10.00','Phonics','creative'],
+ ['11.00','Ballet','fitness'],['13.00','Ninja Tots','fitness'],
+ ['14.00','Dance','fitness'],['14.00','Ballet','fitness'],['14.00','Basketball','sport'],
+ ['15.00','Football','sport'],['15.00','Swimming 1','practice'],['15.00','Build & Play','creative'],
+ ['16.00','Ninja Warrior','special'],['16.00','Swimming 2','practice'],['16.00','Ballet','fitness'],['16.00','Music & Movement','creative'],
+ ['17.00','Gymnastics','fitness'],['17.00','Build & Play','creative']
+ ],
+ THURSDAY:[
+ ['08.00','Swimming','aqua'],['09.00','Art Hub','creative'],
+ ['10.00','Gymnastics','fitness'],['10.00','Baby Dance','fitness'],['10.00','Yoga','mind'],
+ ['11.00','Phonics','creative'],['13.00','Ninja Tots','fitness'],['13.00','Tennis','sport'],
+ ['14.00','Art Hub','creative'],['14.00','Football','sport'],
+ ['15.00','Ninja Warrior','special'],['15.00','Swimming','special'],['15.00','Tennis','sport'],
+ ['16.00','Taekwondo','practice'],['16.00','Badminton','practice'],['16.00','Padel','practice'],['16.00','Gymnastics','fitness'],['16.00','Swimming','special'],
+ ['17.00','Muay Thai','special'],['18.00','Forge','practice']
+ ],
+ FRIDAY:[
+ ['09.00','Phonics','creative'],['10.00','Art Hub','creative'],['10.00','First Step','fitness'],
+ ['14.00','Gymnastics','fitness'],['14.00','Chess','special'],['14.00','Basketball','sport'],
+ ['15.00','Chess','practice'],['15.00','Badminton','special'],['15.00','Art Hub','creative'],['15.00','Ninja TOTS','fitness'],['15.00','Swimming','special'],
+ ['16.00','Art Hub','creative'],['16.00','Yoga','mind'],['16.00','Muay Thai','practice'],['16.00','Swimming','special'],
+ ['17.00','Gymnastics','fitness'],['17.00','Swimming','special']
+ ],
+ SATURDAY:[
+ ['08.00','Swimming','aqua'],['09.00','Baby Dance','fitness'],['09.00','Basketball','sport'],['09.00','Tennis','sport'],['09.00','Swimming 1','practice'],['09.00','Gymnastics','fitness'],
+ ['10.00','Gymnastics','fitness'],['10.00','Art Hub','creative'],['10.00','Yoga','mind'],['10.00','Tennis','sport'],
+ ['11.00','Music & Movement','creative'],['11.00','Yoga','mind'],['11.00','Basketball','sport'],['11.00','Badminton','practice'],['11.00','Taekwondo','practice'],
+ ['13.00','Chess','practice'],['14.00','Art Hub','creative'],['14.00','Basketball','sport'],
+ ['15.00','Muay Thai','practice'],['15.00','Art Hub','creative'],['16.00','Build & Play','creative'],
+ ['17.00','Build & Play','practice'],['17.00','Swimming','special']
+ ],
+ SUNDAY:[
+ ['10.00','Gymnastics','fitness'],['10.00','Tennis','sport'],['10.00','Badminton','practice'],['11.00','Dance','fitness'],
+ ['15.00','Ninja Warrior','special'],['15.00','Swimming','special'],['16.00','Swimming 1','practice']
+ ]
+};
 const days=['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'];
-// Time/class positions transcribed from the supplied 3-page PDF; unclear stacked placements are marked for verification.
-const data={
-MONDAY:{
-'09.00':['First Step'],'10.00':['Phonics'],'14.00':['Dance','Padel'],'16.00':['Tennis','Gymnatics','FootBall','Yoga'],'17.00':['Basketball']
-},
-TUESDAY:{
-'08.00':['Swimming'],'09.00':['Gymnastics','Phonics'],'10.00':['Gymnastics','Art Hub'],'11.00':['First Step'],'14.00':['Dance','Tennis','Art Hub'],'15.00':['Swimming'],'16.00':['Swimming','Tennis','Basketball','Padel','Art Hub','Swimming'],'17.00':['Swimming','Football','Badminton','Ninja Warrior']
-},
-WEDNESDAY:{
-'08.00':['Swimming'],'09.00':['Phonics','Baby Dance'],'10.00':['Gymnastics','Art Hub','Phonics'],'11.00':['Ballet'],'13.00':['Ninja Tots'],'14.00':['Dance','Ballet','Football','Swimming'],'15.00':['Swimming','Build & Play'],'16.00':['Ninja Warrior','Swimming'],'17.00':['Build & Play','Swimming','Gymnastics']
-},
-THURSDAY:{
-'08.00':['Swimming'],'09.00':['Art Hub'],'10.00':['Gymnastics','Baby Dance','Yoga'],'11.00':['Phonics'],'13.00':['Ninja Tots'],'14.00':['Art Hub','Football'],'15.00':['Ninja Warrior','Swimming','Ninja TOTS','Swimming'],'16.00':['Tennis','Taekwondo','Badminton','Padel','Swimming'],'17.00':['Gymnastics','Swimming','Muay Thai'],'18.00':['Forge']
-},
-FRIDAY:{
-'09.00':['Phonics'],'10.00':['Art Hub','First Step'],'14.00':['Chess','Art Hub'],'15.00':['Chess','Badminton'],'16.00':['Yoga','Muay Thai'],'17.00':['Gymnastics','Swimming']
-},
-SATURDAY:{
-'09.00':['Baby Dance'],'10.00':['Gymnastics','Art Hub'],'11.00':['Yoga','Badminton','Taekwondo'],'13.00':['Chess'],'14.00':['Art Hub'],'15.00':['Muay Thai','Art Hub'],'16.00':['Swimming','Build & Play'],'17.00':['Swimming']
-},
-SUNDAY:{
-'10.00':['Gymnastics','Tennis'],'11.00':['Dance'],'14.00':['Ninja Warrior'],'15.00':['Ninja Warrior','Swimming'],'16.00':['Swimming'],'17.00':['Build & Play']
-}};
-const times=['08.00','09.00','10.00','11.00','12.00','13.00','14.00','15.00','16.00','17.00','18.00'];
-const root=document.getElementById('schedule');
+const root=document.getElementById('week');
 for(const day of days){
  const col=document.createElement('div');col.className='day';
  const head=document.createElement('div');head.className='dayhead';head.textContent=day;col.appendChild(head);
- for(const time of times){
-  const slot=document.createElement('div');slot.className='slot';
-  const classes=(data[day]&&data[day][time])||[];
-  if(classes.length){const t=document.createElement('div');t.className='time';t.textContent=time;slot.appendChild(t);
-   classes.forEach(name=>{const c=document.createElement('div');c.className='class';c.textContent=name;slot.appendChild(c)});
-  }
-  col.appendChild(slot);
+ const list=document.createElement('div');list.className='entries';
+ for(const [time,name,tone] of schedule[day]){
+  const event=document.createElement('div');event.className='event';
+  const tag=document.createElement('span');tag.className='time';tag.textContent=time;
+  const pill=document.createElement('div');pill.className='pill '+tone;pill.textContent=name;
+  event.append(tag,pill);list.appendChild(event);
  }
- root.appendChild(col);
+ col.appendChild(list);root.appendChild(col);
 }
 </script>
-</body></html>
+</body>
+</html>
