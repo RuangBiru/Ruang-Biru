@@ -1,9 +1,12 @@
-# KYZN BSD Academy Pass Schedule
+# KYZN BSD Academy Schedule
 
-Editable one-page browser poster built with HTML/CSS and native text elements.
+A one-page, HTML/CSS timetable poster styled after the supplied Adult Schedule BSD reference. The poster uses text-only class pills and small blue hour tags; it intentionally does not invent icons.
 
-## Use
-Open `index.html` in a browser. Click text within the poster to edit. Use Print / Save PDF for output.
+## Edit
+Open `index.html` in GitHub and choose **Edit this file**, or clone the repository and edit it locally. Update the `schedule` object in the script to change class names, day assignments, or hour tags. Adjust the CSS variables and `.pill` classes to change colours and sizing.
 
-## Source & verification
-Based on the supplied 3-page PDF, `SPRING 2026 - BSD`, 1 Jan–31 Mar. The source PDF stacks multiple sessions inside hour bands without a precise minute label for every item. This draft preserves the visible weekday groupings and hour labels where legible; verify ambiguous placements and spellings against the source before publishing.
+## Export
+Open `index.html` in a browser and choose **Print / Save PDF**. The print stylesheet hides the toolbar and preserves the poster colours.
+
+## Source notes
+The source is the supplied three-page PDF labelled `SPRING 2026 - BSD`, `1 JAN – 31 MAR`. It shows hour markers but does not show a precise minute-level start time for every stacked class, so the blue time tags repeat the corresponding hour marker. Review class positions and spellings against the original PDF before publishing.
